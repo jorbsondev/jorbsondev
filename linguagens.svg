@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="166" viewBox="0 0 840 166" role="img" aria-label="Linguagens mais usadas por commits">
+  <title>Linguagens mais usadas por commits</title>
   <style>text{font-family:'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif}.t{font-size:18px;font-weight:600;fill:#58a6ff}.s{font-size:13px;fill:#8b949e}.n{font-size:14px;font-weight:600;fill:#e6edf3}.p{font-size:13px;fill:#8b949e}</style>
   <rect x="0.5" y="0.5" width="839" height="165" rx="8" fill="#0d1117" stroke="#30363d"/>
   <text x="28" y="36" class="t">Linguagens mais usadas</text>
