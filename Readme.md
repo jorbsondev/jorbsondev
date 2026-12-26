@@ -70,6 +70,16 @@ Uno pensamento analítico, visão de negócio e base técnica em dados e backend
 
 ---
 
+## 📊 Linguagens mais usadas
+
+<div align="center">
+
+![Linguagens mais usadas por commits](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=jorbsondev&theme=github_dark)
+
+</div>
+
+---
+
 ## 💡 Filosofia
 
 > *"Pequenas melhorias, repetidas todos os dias, criam resultados extraordinários ao longo do tempo."*
