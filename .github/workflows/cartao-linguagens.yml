@@ -1,0 +1,34 @@
+name: Atualizar cartao de linguagens
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # todo dia, 06:17 em Brasilia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cartao-linguagens
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Gerar cartao
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./.github/scripts/gerar-cartao.ps1
+      - name: Publicar se mudou
+        run: |
+          if git diff --quiet -- linguagens.svg; then
+            echo "Sem mudancas."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza cartao de linguagens" -- linguagens.svg
+          git push
