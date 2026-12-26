@@ -74,7 +74,7 @@ Uno pensamento analítico, visão de negócio e base técnica em dados e backend
 
 <div align="center">
 
-![Linguagens mais usadas por commits](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=jorbsondev&theme=github_dark)
+<img src="linguagens.svg" width="100%" alt="Linguagens mais usadas por commits">
 
 </div>
 

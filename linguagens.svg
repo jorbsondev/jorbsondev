@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="166" viewBox="0 0 840 166" role="img" aria-label="Linguagens mais usadas por commits">
+  <style>text{font-family:'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif}.t{font-size:18px;font-weight:600;fill:#58a6ff}.s{font-size:13px;fill:#8b949e}.n{font-size:14px;font-weight:600;fill:#e6edf3}.p{font-size:13px;fill:#8b949e}</style>
+  <rect x="0.5" y="0.5" width="839" height="165" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="28" y="36" class="t">Linguagens mais usadas</text>
+  <text x="28" y="57" class="s">Por commits em reposit&#243;rios p&#250;blicos, no &#250;ltimo ano</text>
+  <clipPath id="b"><rect x="28" y="74" width="784" height="14" rx="7"/></clipPath>
+  <g clip-path="url(#b)">
+    <rect x="28" y="74" width="661.98" height="14" fill="#3572A5"/>
+    <rect x="689.98" y="74" width="87.17" height="14" fill="#e34c26"/>
+    <rect x="777.15" y="74" width="31.38" height="14" fill="#f1e05a"/>
+    <rect x="808.53" y="74" width="2.21" height="14" fill="#384d54"/>
+    <rect x="810.75" y="74" width="1.25" height="14" fill="#7e858d"/>
+  </g>
+  <circle cx="34" cy="118" r="6" fill="#3572A5"/><text x="48" y="123" class="n">Python</text><text x="48" y="143" class="p">84,4%</text>
+  <circle cx="190.8" cy="118" r="6" fill="#e34c26"/><text x="204.8" y="123" class="n">HTML</text><text x="204.8" y="143" class="p">11,1%</text>
+  <circle cx="347.6" cy="118" r="6" fill="#f1e05a"/><text x="361.6" y="123" class="n">JavaScript</text><text x="361.6" y="143" class="p">4,0%</text>
+  <circle cx="504.4" cy="118" r="6" fill="#384d54"/><text x="518.4" y="123" class="n">Dockerfile</text><text x="518.4" y="143" class="p">0,3%</text>
+  <circle cx="661.2" cy="118" r="6" fill="#7e858d"/><text x="675.2" y="123" class="n">Mako</text><text x="675.2" y="143" class="p">0,2%</text>
+</svg>
