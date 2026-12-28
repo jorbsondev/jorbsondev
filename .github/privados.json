@@ -1,0 +1,22 @@
+[
+    {
+        "nome":  "HTML",
+        "peso":  0.1287,
+        "cor":  "#e34c26"
+    },
+    {
+        "nome":  "Java",
+        "peso":  0.1824,
+        "cor":  "#b07219"
+    },
+    {
+        "nome":  "PowerShell",
+        "peso":  0.012,
+        "cor":  "#012456"
+    },
+    {
+        "nome":  "Python",
+        "peso":  0.6768,
+        "cor":  "#3572A5"
+    }
+]

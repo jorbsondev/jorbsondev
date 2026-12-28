@@ -1,14 +1,17 @@
 # Gera linguagens.svg: linguagens dos repositorios publicos, ponderadas por commits (ultimo ano).
 # Peso = commits no repositorio x fatia da linguagem no codigo dele.
+# Projetos privados escolhidos: rode aqui no computador com -Privados "nome1","nome2" (lista completa).
+# So o peso de cada linguagem, sem nome nem codigo, vai para .github/privados.json, que o robo diario soma.
 # Requer o GitHub CLI (gh) com login. Funciona no PowerShell 5.1 e no 7.
-param([string]$Usuario = 'jorbsondev', [string]$Saida = (Join-Path $PSScriptRoot '../../linguagens.svg'))
+param([string]$Usuario = 'jorbsondev', [string]$Saida = (Join-Path $PSScriptRoot '../../linguagens.svg'), [string[]]$Privados)
+$arqPrivados = Join-Path $PSScriptRoot '../privados.json'
 
-$q = 'query($u:String!){user(login:$u){contributionsCollection{commitContributionsByRepository(maxRepositories:100){contributions{totalCount} repository{name isPrivate languages(first:20,orderBy:{field:SIZE,direction:DESC}){totalSize edges{size node{name color}}}}}}}}'
+$q = 'query($u:String!){user(login:$u){id contributionsCollection{commitContributionsByRepository(maxRepositories:100){contributions{totalCount} repository{name isPrivate languages(first:20,orderBy:{field:SIZE,direction:DESC}){totalSize edges{size node{name color}}}}}}}}'
 $json = gh api graphql -f "query=$q" -f "u=$Usuario"
 if ($LASTEXITCODE -ne 0) { Write-Host 'ERRO: consulta ao GitHub falhou'; exit 1 }
 $dados = ($json -join "`n") | ConvertFrom-Json
 
-$peso = @{}; $cor = @{}
+$peso = @{}; $cor = @{}; $pesoPriv = @{}
 foreach ($r in $dados.data.user.contributionsCollection.commitContributionsByRepository) {
     $l = $r.repository.languages
     if ($r.repository.isPrivate -or $r.repository.name -eq $Usuario -or -not $l.totalSize) { continue }
@@ -16,6 +19,32 @@ foreach ($r in $dados.data.user.contributionsCollection.commitContributionsByRep
         $peso[$e.node.name] += $r.contributions.totalCount * $e.size / $l.totalSize
         $cor[$e.node.name] = if ($e.node.color) { $e.node.color } else { '#8b949e' }
     }
+}
+if ($Privados) {
+    # As contribuicoes demoram a mostrar projetos privados; aqui os commits sao contados direto no repositorio.
+    $qp = 'query($u:String!,$n:String!,$i:ID!,$d:GitTimestamp!){repository(owner:$u,name:$n){languages(first:20){totalSize edges{size node{name color}}} defaultBranchRef{target{... on Commit{history(since:$d,author:{id:$i}){totalCount}}}}}}'
+    $desde = (Get-Date).ToUniversalTime().AddYears(-1).ToString('yyyy-MM-ddTHH:mm:ssZ')
+    foreach ($n in $Privados) {
+        $json = gh api graphql -f "query=$qp" -f "u=$Usuario" -f "n=$n" -f "i=$($dados.data.user.id)" -f "d=$desde"
+        if ($LASTEXITCODE -ne 0) { Write-Host "ERRO: nao consegui consultar $n"; exit 1 }
+        $r = (($json -join "`n") | ConvertFrom-Json).data.repository
+        $commits = $r.defaultBranchRef.target.history.totalCount
+        if (-not $commits -or -not $r.languages.totalSize) { Write-Host "ERRO: sem commits ou codigo em $n"; exit 1 }
+        foreach ($e in $r.languages.edges) {
+            $pesoPriv[$e.node.name] += $commits * $e.size / $r.languages.totalSize
+            if (-not $cor[$e.node.name]) { $cor[$e.node.name] = if ($e.node.color) { $e.node.color } else { '#8b949e' } }
+        }
+    }
+    $lista = @($pesoPriv.Keys | Sort-Object | ForEach-Object { [ordered]@{ nome = $_; peso = [math]::Round($pesoPriv[$_], 4); cor = $cor[$_] } })
+    [IO.File]::WriteAllText($arqPrivados, (ConvertTo-Json $lista) + "`n", (New-Object Text.UTF8Encoding $false))
+}
+$onde = 'reposit&#243;rios p&#250;blicos'
+if (Test-Path -LiteralPath $arqPrivados) {
+    foreach ($e in (Get-Content -LiteralPath $arqPrivados -Raw | ConvertFrom-Json)) {
+        $peso[$e.nome] += $e.peso
+        if (-not $cor[$e.nome]) { $cor[$e.nome] = $e.cor }
+    }
+    $onde = 'projetos p&#250;blicos e privados'
 }
 $total = ($peso.Values | Measure-Object -Sum).Sum
 if (-not $total) { Write-Host 'Sem codigo publico; cartao mantido como esta.'; exit 0 }
@@ -46,7 +75,7 @@ $svg = @"
   <style>text{font-family:'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif}.t{font-size:18px;font-weight:600;fill:#58a6ff}.s{font-size:13px;fill:#8b949e}.n{font-size:14px;font-weight:600;fill:#e6edf3}.p{font-size:13px;fill:#8b949e}</style>
   <rect x="0.5" y="0.5" width="$($larg - 1)" height="165" rx="8" fill="#0d1117" stroke="#30363d"/>
   <text x="$margem" y="36" class="t">Linguagens mais usadas</text>
-  <text x="$margem" y="57" class="s">Por commits em reposit&#243;rios p&#250;blicos, no &#250;ltimo ano</text>
+  <text x="$margem" y="57" class="s">Por commits em $onde, no &#250;ltimo ano</text>
   <clipPath id="b"><rect x="$margem" y="74" width="$util" height="14" rx="7"/></clipPath>
   <g clip-path="url(#b)">
 $barras  </g>
